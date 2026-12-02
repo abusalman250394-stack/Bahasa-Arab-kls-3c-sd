@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تَعَلَّمِ الْأَلْوَانَ - Media Pembelajaran Interaktif Kelas 3 SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pastel: #FFFDF7;
+      --bg-soft-blue: #EBF6FF;
+      --bg-soft-mint: #EAFBF3;
+      --bg-soft-pink: #FFF0F6;
+      --bg-soft-yellow: #FFF9E2;
+      --primary: #0F766E;
+      --primary-dark: #115E59;
+      --accent-orange: #F97316;
+      --accent-blue: #0284C7;
+      --accent-purple: #7C3AED;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --card-bg: #FFFFFF;
+      --border-soft: #E2E8F0;
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
+      --shadow-btn: 0 5px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Fredoka', sans-serif;
+      background: linear-gradient(160deg, #FFFDF7 0%, #EEF8FF 50%, #F5F3FF 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.85;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px 60px;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 2px solid #E2E8F0;
+      border-radius: 24px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+
+    .navbar.active {
+      display: flex;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      cursor: pointer;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 2px solid transparent;
+      background: #F1F5F9;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      min-height: 46px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: #E2E8F0;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 20px;
+      padding: 14px 26px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 52px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10B981, #0F766E);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #065F46;
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, #FB923C, #EA580C);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #9A3412;
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #38BDF8, #0284C7);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #075985;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #A78BFA, #7C3AED);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #5B21B6;
+    }
+
+    .btn-soft {
+      background: #F1F5F9;
+      color: var(--text-main);
+      border: 2px solid #CBD5E1;
+      box-shadow: 0 4px 0 #CBD5E1;
+    }
+
+    .btn-audio {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      border-radius: 14px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-audio:hover {
+      background: #FDE68A;
+      transform: scale(1.03);
+    }
+
+    .section {
+      display: none;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.92); }
+      50% {
